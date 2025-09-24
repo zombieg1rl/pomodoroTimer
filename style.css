@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #dec9e9 0%, #dec3e8 50%, #b185db
+     100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+body::before {
+    content: '✧･ﾟ: *✧･ﾟ:* ･ﾟ✧*:･ﾟ✧';
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(160, 106, 241, 0.6);
+    font-size: 1.5rem;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+.container {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 
+        0 20px 40px rgba(205, 183, 255, 0.3),
+        0 0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 0 16px rgba(239, 183, 255, 0.2);
+    max-width: 400px;
+    position: relative;
+}
+
+.container::before {
+    content: '-`✮´-';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: rgba(160, 106, 241, 0.6);
+    font-size: 2rem;
+    padding: 0 15px;
+    border-radius: 50px;
+    border: 4px solid #deb3ff;
+}
+
+.timer {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #9a6bff;
+    margin: 30px 0;
+    background: linear-gradient(45deg, #9435f9, #e2b3ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+
+.timer::after {
+    content: '♡';
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ddb3ff;
+    font-size: 2rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.2); }
+}
+
+.controls {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '✨';
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+button:hover::before {
+    left: 10px;
+    opacity: 1;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+#startBtn {
+    background: linear-gradient(135deg, #d6a3f1, #d6b3ff);
+    color: white;
+    box-shadow: 0 8px 20px rgba(211, 154, 255, 0.4);
+}
+
+#startBtn:hover {
+    box-shadow: 0 12px 25px rgba(201, 154, 255, 0.6);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #a8bee6, #88a7d8);
+    color: white;
+    box-shadow: 0 8px 20px rgba(168, 174, 230, 0.4);
+}
+
+#pauseBtn:hover {
+    box-shadow: 0 12px 25px rgba(168, 184, 230, 0.6);
+}
+
+#resetBtn {
+    background: linear-gradient(135deg, #f6b1c2, #ff809a);
+    color: white;
+    box-shadow: 0 8px 20px rgba(255, 165, 192, 0.4);
+}
+
+#resetBtn:hover {
+    box-shadow: 0 12px 25px rgba(255, 165, 195, 0.6);
+}
+
+.status {
+    font-family: cursive;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #a47ac6;
+    padding: 15px 25px;
+    background: rgba(241, 183, 255, 0.2);
+    border-radius: 50px;
+    border: 2px solid rgba(220, 183, 255, 0.3);
+    margin-top: 10px;
+    position: relative;
+}
+
+.status::before {
+    content: '⋆｡‧˚ʚ♡ɞ˚‧｡⋆';
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    color: rgba(204, 150, 250, 0.7);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 25px;
+    }
+    
+    .timer {
+        font-size: 2.5rem;
+    }
+    
+    .timer::after {
+        right: -30px;
+        font-size: 1.5rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+/* Floating decorations */
+body::after {
+    content: '♡ ◦ ✧ ◦ ♡ ◦ ✧ ◦ ♡';
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(226, 183, 255, 0.5);
+    font-size: 1.2rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
